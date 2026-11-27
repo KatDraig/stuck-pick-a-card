@@ -51,3 +51,11 @@ Replace the hosted files. If you change assets, bump the CACHE value in sw.js, f
 
 ## Content caution
 This is a strategy toolkit, not medical care or a diagnostic tool. Add your university support and crisis links before public release if appropriate.
+
+
+## Version 2 interface
+- Random mode provides Pick a Random Card and Hell No. Another One.
+- Browse mode provides Previous, Next and Start at Card 1.
+- Personal cards follow the built-in deck in Browse mode.
+- My Cards now has explicit Back to Deck buttons.
+- The service-worker cache is punk-cards-v2 so hosted and installed copies can update.

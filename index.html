@@ -1,1 +1,71 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ff2c93"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Stuck?"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Stuck? Pick a Card</title></head><body><main class="app"><header><span>LOW-DEMAND STUDY DECK</span><h1>STUCK?<br>PICK A CARD.</h1><p>No streaks. No guilt. No productivity police.</p></header><div class="bar"><b>ONE SUGGESTION, NOT AN ORDER</b><span id="count"></span></div><button id="card" class="card" aria-label="Flip card"><section class="face front"><i>FRONT</i><strong id="front"></strong><small>tap to flip ↻</small></section><section class="face back"><i>BACK</i><strong id="back"></strong><small>tap to flip ↻</small></section></button><button id="random" class="primary">⚡ PICK A RANDOM CARD</button><div class="grid"><button id="again">HELL NO.<br>ANOTHER ONE.</button><button id="previous">← GO BACK</button></div><button id="manage">＋ MY CARDS</button><p class="rule"><b>THE RULE:</b> Use it, ignore it, change it or pick another. Drawing a card creates no obligation.</p></main><dialog id="dialog"><form method="dialog" id="form"><h2>MY PERSONAL CARDS</h2><label>Prompt<input id="newFront" maxlength="120" required></label><label>More information<textarea id="newBack" maxlength="600" required></textarea></label><div class="grid"><button type="submit" value="cancel">CANCEL</button><button type="button" id="save">ADD CARD</button></div><p id="message" aria-live="polite"></p><h3>YOUR CARDS</h3><div id="customList"></div><button type="submit" value="close">DONE</button></form></dialog><script src="cards.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ff2c93">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Stuck?">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Stuck? Pick a Card</title>
+</head>
+<body>
+<main class="app">
+  <header>
+    <span>LOW-DEMAND STUDY DECK</span>
+    <h1>STUCK?<br>PICK A CARD.</h1>
+    <p>No streaks. No guilt. No productivity police.</p>
+  </header>
+
+  <nav class="mode-switch" aria-label="Choose how to use the deck">
+    <button id="randomMode" class="mode active" type="button" aria-pressed="true">⚡ RANDOM</button>
+    <button id="browseMode" class="mode" type="button" aria-pressed="false">☰ BROWSE</button>
+  </nav>
+
+  <div class="bar"><b id="modeLabel">ONE SUGGESTION, NOT AN ORDER</b><span id="count"></span></div>
+
+  <button id="card" class="card" type="button" aria-label="Flip card to read the other side" aria-pressed="false">
+    <section class="face front"><i>FRONT</i><strong id="front"></strong><small>tap to flip ↻</small></section>
+    <section class="face back"><i>BACK</i><strong id="back"></strong><small>tap to flip ↻</small></section>
+  </button>
+
+  <section id="randomControls" aria-label="Random card controls">
+    <button id="random" class="primary" type="button">⚡ PICK A RANDOM CARD</button>
+    <button id="again" class="reject" type="button">HELL NO. ANOTHER ONE.</button>
+  </section>
+
+  <section id="browseControls" class="hidden" aria-label="Browse deck controls">
+    <div class="grid browse-grid">
+      <button id="previous" type="button">← PREVIOUS</button>
+      <button id="next" type="button">NEXT →</button>
+    </div>
+    <button id="firstCard" type="button">↤ START AT CARD 1</button>
+  </section>
+
+  <button id="manage" class="manage" type="button">＋ MY CARDS</button>
+  <p class="rule"><b>THE RULE:</b> Use it, ignore it, change it or pick another. Drawing a card creates no obligation.</p>
+  <p id="status" class="status" aria-live="polite"></p>
+</main>
+
+<dialog id="dialog" aria-labelledby="myCardsTitle">
+  <div class="dialog-inner">
+    <button type="button" id="backToDeckTop" class="back-deck">← BACK TO DECK</button>
+    <h2 id="myCardsTitle">MY PERSONAL CARDS</h2>
+    <p>Add strategies that work for your brain. They stay on this device.</p>
+    <label>Prompt<input id="newFront" maxlength="120"></label>
+    <label>More information<textarea id="newBack" maxlength="600"></textarea></label>
+    <button type="button" id="save" class="primary">＋ ADD CARD</button>
+    <p id="message" aria-live="polite"></p>
+    <h3>YOUR CARDS</h3>
+    <div id="customList"></div>
+    <button type="button" id="backToDeckBottom" class="back-deck">← BACK TO DECK</button>
+  </div>
+</dialog>
+
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
