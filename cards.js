@@ -403,5 +403,28 @@ const DEFAULT_CARDS = [
     "front": "Use an Alter Ego",
     "back": "Temporarily approach the task as a character, detective, lecturer, critic or researcher. Let the role change how the task feels.",
     "custom": false
+  },
+  {
+    "front": "Speed Run",
+    "back": "How long should it take to do this? Challenge yourself to do it in half the time. Set a timer and Go!",
+    "custom": false
+  },
+  {
+   "front": "Be a Hero",
+    "back": "You are the Main Character. You can do Hard Things. Tough it out. Bit by bit, 30 seconds at a time if you have to. Roar. Hurl yourself at it. You got this. You are a Hero.",
+    "custom": false
+  },
+  {
+    "front": "Fuel",
+    "back": "Have you eaten today? Drunk enough water? If you're starving and dehydrated, your brain isn't going to work properly",
+    "custom": false
+  },
+  {
+    "front": "But I'm bored...",
+    "back": "If you're bored, make it harder. Do it faster, do it in a different language, take it to the next level, rewrite the textbook, illustrate the slides, do it standing on one leg",
+  },
+  {
+    "front": "Stop fighting it",
+    "back": "Instead of fighting your brain and trying/failing to push through in a white knuckle hell ride, try asking your brain what it wants. What does it need in order to make this happen?",
   }
 ];
